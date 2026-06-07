@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Premium Project Management</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-brand">
+        <h1>TaskFlow 🚀</h1>
+        <div id="connectionStatus" class="status-badge disconnected">Connecting...</div>
+    </div>
+    
+    <div class="nav-user-controls">
+        <span id="userName" class="user-badge">Loading...</span>
+        <button onclick="logout()" class="logout-btn">
+            Logout
+        </button>
+    </div>
+</nav>
+
+<div class="board-container">
+    <!-- TODO COLUMN -->
+    <div class="board" id="board-todo" ondragover="allowDrop(event)" ondragleave="dragLeave(event)" ondrop="drop(event, 'todo')">
+        <div class="board-header">
+            <h2>To Do</h2>
+            <span class="task-count" id="count-todo">0</span>
+        </div>
+        
+        <div class="task-list" id="todoTasks">
+            <!-- Tasks dynamic injection -->
+        </div>
+        
+        <div class="board-footer">
+            <input type="text" id="todoInput" placeholder="Add a new task..." onkeydown="handleKeyPress(event, 'todo')">
+            <button onclick="addTask('todo')" class="add-task-btn">
+                <span>+</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- IN PROGRESS COLUMN -->
+    <div class="board" id="board-progress" ondragover="allowDrop(event)" ondragleave="dragLeave(event)" ondrop="drop(event, 'progress')">
+        <div class="board-header">
+            <h2>In Progress</h2>
+            <span class="task-count" id="count-progress">0</span>
+        </div>
+        
+        <div class="task-list" id="progressTasks">
+            <!-- Tasks dynamic injection -->
+        </div>
+        
+        <div class="board-footer">
+            <input type="text" id="progressInput" placeholder="Add a new task..." onkeydown="handleKeyPress(event, 'progress')">
+            <button onclick="addTask('progress')" class="add-task-btn">
+                <span>+</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- DONE COLUMN -->
+    <div class="board" id="board-done" ondragover="allowDrop(event)" ondragleave="dragLeave(event)" ondrop="drop(event, 'done')">
+        <div class="board-header">
+            <h2>Done</h2>
+            <span class="task-count" id="count-done">0</span>
+        </div>
+        
+        <div class="task-list" id="doneTasks">
+            <!-- Tasks dynamic injection -->
+        </div>
+        
+        <div class="board-footer">
+            <input type="text" id="doneInput" placeholder="Add a new task..." onkeydown="handleKeyPress(event, 'done')">
+            <button onclick="addTask('done')" class="add-task-btn">
+                <span>+</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Socket.io -->
+<script src="/socket.io/socket.io.js"></script>
+<!-- Script -->
+<script src="script.js"></script>
+
+</body>
+</html>
